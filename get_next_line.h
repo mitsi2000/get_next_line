@@ -6,7 +6,7 @@
 /*   By: mitrakot <mitrakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 11:35:36 by mitrakot          #+#    #+#             */
-/*   Updated: 2026/03/19 17:07:32 by mitrakot         ###   ########.fr       */
+/*   Updated: 2026/05/14 09:00:13 by mitrakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@
 #  define BUFFER_SIZE 42
 # endif
 
-char    *get_next_line(int fd);
-char    *ft_strchr(const char *s, int c);
-char    *ft_strjoin(char *s1, char *s2);
-char    *ft_substr(char const *s, unsigned int start, size_t len);
-size_t  ft_strlen(const char *s);
+char	*get_next_line(int fd);
+char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(char *s1, char *s2);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+size_t	ft_strlen(const char *s);
 char	*ft_strdup(char *s);
 
 #endif
