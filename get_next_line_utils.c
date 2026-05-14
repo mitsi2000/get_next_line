@@ -6,7 +6,7 @@
 /*   By: mitrakot <mitrakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 11:36:39 by mitrakot          #+#    #+#             */
-/*   Updated: 2026/03/19 17:06:46 by mitrakot         ###   ########.fr       */
+/*   Updated: 2026/05/14 00:18:01 by mitrakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ char    *ft_strchr(const char *s, int c)
         return (NULL);
 }
 
-char *ft_strjoin(char const *s1, char const *s2)
+char *ft_strjoin(char *s1, char *s2)
 {
     char    *dest;
     size_t  i;
@@ -69,6 +69,7 @@ char *ft_strjoin(char const *s1, char const *s2)
     while (s2[i] != '\0')
         dest[j++] = s2[i++];
     dest[j] = '\0';
+    free(s1);
     return (dest);
 }
 
@@ -96,7 +97,7 @@ char *ft_substr(char const *s, unsigned int start,size_t len)
     return (dest);
 }
 
-char *ft_strdup(const char *s)
+char *ft_strdup(char *s)
 {
     char    *dest;
     size_t  i;

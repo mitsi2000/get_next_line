@@ -6,26 +6,17 @@
 /*   By: mitrakot <mitrakot@student.42antananari    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/19 10:53:35 by mitrakot          #+#    #+#             */
-/*   Updated: 2026/03/19 16:47:21 by mitrakot         ###   ########.fr       */
+/*   Updated: 2026/05/14 04:02:09 by mitrakot         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 
 #include "get_next_line.h"
 
-static char *ft_strjoin_free(char *stash, char *buf)
-{
-	char	*tmp;
-	
-	tmp = ft_strjoin(stash, buf);
-	free(stash);
-	return(tmp);
-}
-
 static char	*read_and_stash(int fd, char *stash)
 {
 	char	*buf;
-	int		readed_ptr;
+	size_t		readed_ptr;
 	
 	buf = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buf)
@@ -33,18 +24,20 @@ static char	*read_and_stash(int fd, char *stash)
 	readed_ptr = 1;
 	while (!(ft_strchr(stash, '\n')) && readed_ptr)
 	{
-		readed_ptr = (int)read(fd, buf, BUFFER_SIZE);
-		if (readed_ptr == -1)
+		readed_ptr = read(fd, buf, BUFFER_SIZE);
+		if ((int)readed_ptr == -1)
 		{
 			free(buf);
+			free(stash);
 			return (NULL);
 		}
 		buf[readed_ptr] = '\0';
-		stash = ft_strjoin_free(stash, buf);
-		if (!stash)
+		stash = ft_strjoin(stash, buf);
+		if (!stash || stash[0] == '\0')
 		{
-			free(buf);
-			return (NULL);
+			free(stash);
+			stash = NULL;
+			break;
 		}
 	}
 	free(buf);
@@ -61,7 +54,7 @@ static char	*extract_line(char *stash)
 		i++;
 	line = ft_substr(stash, 0, i + (stash[i] == '\n'));
 	return (line);
-}	
+}
 
 static char	*update_stash(char *stash)
 {
